@@ -1,46 +1,50 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
+using VContainer.Unity;
 
 namespace HordeProtocol.Gameplay
 {
     public class EnemyObjectPooling
     {
-        public GameObject enemyPrefab;
-        [SerializeField]
-        private Queue<GameObject> EnemyPool = new Queue<GameObject>();
-        [SerializeField]
-        private int poolStartSize = 5;
+        private readonly GameObject enemyPrefab;
+        private readonly Queue<GameObject> EnemyPool = new Queue<GameObject>();
+        private readonly IObjectResolver resolver;
+        public EnemyObjectPooling(IObjectResolver resolver, GameObject prefab, int startSize)
+        {
+            this.resolver = resolver;
+            enemyPrefab = prefab;
+
+            for (int i = 0; i < startSize; i++)
+            {
+                EnemyPool.Enqueue(CreateNewEnemy());
+            }
+        }
+
+        private GameObject CreateNewEnemy()
+        {
+            GameObject enemy = resolver.Instantiate(enemyPrefab);
+            enemy.SetActive(false);
+
+            if(!enemy.TryGetComponent(out PooledEnemy pooled))
+            {
+                pooled = enemy.AddComponent<PooledEnemy>();
+            }
+            pooled.Pool = this;
+            return enemy;
+        }
 
         public GameObject GetEnemy()
         {
-            if(EnemyPool.Count > 0)
-            {
-                GameObject enemy = EnemyPool.Dequeue();
-                enemy.SetActive(true);
-                return enemy;
-            }
-            else
-            {
-                return null;
-            }
+            GameObject enemy = EnemyPool.Count > 0 ? EnemyPool.Dequeue() : CreateNewEnemy();
+            enemy.SetActive(true);
+            return enemy;
         }
 
         public void ReturnEnemy(GameObject enemy)
         {
-            EnemyPool.Enqueue(enemy);
             enemy.SetActive(false);
-        }
-
-        public EnemyObjectPooling(GameObject prefab, int startSize)
-        {
-            enemyPrefab = prefab;
-            poolStartSize = startSize;
-            for (int i = 0; i < poolStartSize; i++)
-            {
-                GameObject enemy = GameObject.Instantiate(enemyPrefab);
-                EnemyPool.Enqueue(enemy);
-                enemy.SetActive(false);
-            }
+            EnemyPool.Enqueue(enemy);
         }
     }
 }

@@ -1,3 +1,4 @@
+using FMODUnity;
 using HordeProtocol.Data;
 using System;
 using UnityEngine;
@@ -7,6 +8,8 @@ namespace HordeProtocol.Gameplay
 {
     public class EnemyScript : MonoBehaviour, IDamageable
     {
+        public EventReference enemyDeath;
+        public EventReference enemyHit;
         public SO_Enemy enemyScriptableObject;
         public Rigidbody2D rb;
 
@@ -31,6 +34,7 @@ namespace HordeProtocol.Gameplay
 
         public void TakeDamage()
         {
+            RuntimeManager.PlayOneShot(enemyDeath, transform.position);
             if (enemyObjectPooling != null)
                 enemyObjectPooling.ReturnEnemy(gameObject);
             EnemyHasDied?.Invoke();

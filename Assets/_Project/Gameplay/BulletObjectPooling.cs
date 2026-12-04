@@ -1,16 +1,15 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
 
 namespace HordeProtocol.Gameplay
 {
     public class BulletObjectPooling
     {
-        [SerializeField]
-        private GameObject bulletPrefab;
-        [SerializeField]
+        [Inject] private GameObject bulletPrefab;
+        [Inject] private int poolStartSize = 10;
+
         private Queue<GameObject> BulletPool = new Queue<GameObject>();
-        [SerializeField]
-        private int poolStartSize = 10;
         public GameObject GetBullet()
         {
             if (BulletPool.Count > 0)

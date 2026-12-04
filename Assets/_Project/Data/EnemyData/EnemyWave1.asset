@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: HordeProtocol.Data::HordeProtocol.Data.SO_Wave
   WaveCount: 0
   Enemies:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 49e74a6574be81e4f97be8ee35a225f2, type: 2}
+  - {fileID: 11400000, guid: 49e74a6574be81e4f97be8ee35a225f2, type: 2}
+  - {fileID: 11400000, guid: 49e74a6574be81e4f97be8ee35a225f2, type: 2}

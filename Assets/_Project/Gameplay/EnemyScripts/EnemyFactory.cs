@@ -1,34 +1,33 @@
 using System.Collections.Generic;
 using UnityEngine;
 using HordeProtocol.Data;
+using VContainer;
+using VContainer.Unity;
 
 namespace HordeProtocol.Gameplay
 {
-    public class EnemyFactory : MonoBehaviour
+    public class EnemyFactory
     {
-        private List<EnemyObjectPooling> enemyPooling;
+        private readonly Dictionary<GameObject, EnemyObjectPooling> enemyPooling = new();
 
+
+        private IObjectResolver resolver;
+        [Inject] public void Construct(IObjectResolver resolver)
+        {
+            this.resolver = resolver;
+        }
 
         public GameObject CreateEnemy(SO_Enemy enemyData)
         {
-            foreach (EnemyObjectPooling pooling in enemyPooling)
-            {
-                if (pooling.enemyPrefab == enemyData.enemyGameObject)
-                {
-                    GameObject newEnemy = pooling.GetEnemy();
-                    if (newEnemy == null) return null;
-                    return newEnemy;
-                }
-                else
-                {
-                    enemyPooling.Add(new EnemyObjectPooling(enemyData.enemyGameObject, 5));
-                    GameObject newEnemy = enemyPooling[enemyPooling.Count - 1].GetEnemy();
+            GameObject prefab = enemyData.enemyGameObject;
 
-                    if (newEnemy == null) return null;
-                    return newEnemy;
-                }
+            if(!enemyPooling.TryGetValue(prefab, out EnemyObjectPooling pool))
+            {
+                pool = new EnemyObjectPooling(resolver, prefab, 5);
+                enemyPooling.Add(prefab, pool);
             }
-            return null;
+
+            return pool.GetEnemy();
         }
     }
 }

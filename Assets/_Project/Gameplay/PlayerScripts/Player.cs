@@ -1,11 +1,13 @@
 using VContainer;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using FMODUnity;
 
 namespace HordeProtocol.Gameplay
 {
     public class Player : MonoBehaviour, IDamageable
     {
+        public EventReference playerDeathEvent;
         public PlayerInput playerInput;
 
         public PlayerMovement playerMovement;
@@ -57,6 +59,7 @@ namespace HordeProtocol.Gameplay
         {
             if (collision.gameObject.CompareTag("enemy"))
             {
+                RuntimeManager.PlayOneShot(playerDeathEvent, transform.position);
                 TakeDamage();
             }
         }

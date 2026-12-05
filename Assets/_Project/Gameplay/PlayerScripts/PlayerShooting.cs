@@ -1,3 +1,4 @@
+using FMODUnity;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -7,11 +8,11 @@ namespace HordeProtocol.Gameplay
 {
     public class PlayerShooting : MonoBehaviour
     {
+        public EventReference playerShootEvent;
         public float bulletSpeed = 10f;
         public float weaponCooldown = 0.5f;
 
-        [Inject]
-        private BulletObjectPooling bulletObjectPooling;
+        [Inject] private BulletObjectPooling bulletObjectPooling;
 
         bool canShoot = true;
 
@@ -26,6 +27,7 @@ namespace HordeProtocol.Gameplay
             if(playerInput.actions["Fire"].IsPressed() && canShoot)
             {
                 StartCoroutine(Shoot());
+                RuntimeManager.PlayOneShot(playerShootEvent, transform.position);
                 canShoot = false;
             }
         }

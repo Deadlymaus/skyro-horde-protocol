@@ -5,7 +5,8 @@
         "HordeProtocol.Data",
         "Unity.InputSystem",
         "Unity.TextMeshPro",
-        "VContainer"
+        "VContainer",
+        "FMODUnity"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

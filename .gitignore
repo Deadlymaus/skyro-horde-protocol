@@ -99,3 +99,14 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# FMOD Studio: lokálne súbory projektu
+FMODProject/.cache/
+FMODProject/.user/
+FMODProject/.unsaved/
+
+# FMOD for Unity (zo Setup Wizardu, strana Source Control)
+/[Aa]ssets/Plugins/FMOD/Cache/*
+/[Aa]ssets/StreamingAssets/**/*.bank
+/[Aa]ssets/StreamingAssets/**/*.bank.meta
+fmod_editor.log
